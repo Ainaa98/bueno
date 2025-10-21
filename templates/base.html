@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bueno Restaurant{% endblock %}</title>
+    <style>
+        :root {
+            --clay: #D2691E;
+            --clay-dark: #B35917;
+            --clay-light: #E27D60;
+            --cyan: #40E0D0;
+            --cyan-dark: #20B2AA;
+            --cyan-light: #AFEEEE;
+            --accent: #FF6347;
+            --accent-dark: #FF4500;
+            --white: #FFFFFF;
+            --black: #2C2C2C;
+            --gray-light: #F5F5F5;
+            --gray: #E0E0E0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, var(--gray-light) 0%, var(--white) 100%);
+            color: var(--black);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--clay), var(--clay-dark));
+            color: var(--white);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 25px rgba(210, 105, 30, 0.3);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--white);
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo span {
+            color: var(--cyan);
+            font-style: italic;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.4s ease;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            border: 2px solid transparent;
+            font-size: 1.1rem;
+        }
+
+        .nav-menu a:hover {
+            color: var(--cyan);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--cyan);
+            transform: translateY(-3px);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            background: linear-gradient(135deg, #20C857, #0D7A6B);
+        }
+
+        /* Main Content */
+        main {
+            min-height: 70vh;
+            padding: 3rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--clay-dark), var(--clay));
+            color: var(--white);
+            padding: 4rem 0 2rem;
+            margin-top: 5rem;
+            border-top: 4px solid var(--cyan);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--cyan);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--cyan);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--clay), var(--clay-dark));
+            color: var(--white);
+            padding: 1.2rem 2.5rem;
+            text-decoration: none;
+            border-radius: 35px;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 6px 20px rgba(210, 105, 30, 0.4);
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, var(--clay-light), var(--clay));
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(210, 105, 30, 0.5);
+        }
+
+        .btn-cyan {
+            background: linear-gradient(135deg, var(--cyan), var(--cyan-dark));
+            color: var(--black);
+        }
+
+        .btn-cyan:hover {
+            background: linear-gradient(135deg, var(--cyan-light), var(--cyan));
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: linear-gradient(135deg, #20C857, #0D7A6B);
+        }
+
+        /* Section Styling */
+        .section-title {
+            text-align: center;
+            color: var(--clay-dark);
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--clay), var(--cyan), var(--clay));
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* Card Styling */
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 35px rgba(210, 105, 30, 0.15);
+            border: 1px solid rgba(210, 105, 30, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--clay), var(--cyan));
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(210, 105, 30, 0.25);
+        }
+
+        .card h2 {
+            color: var(--clay-dark);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .card p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--black);
+        }
+
+        /* Image Styling */
+        .restaurant-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 3rem 0;
+            box-shadow: 0 15px 40px rgba(210, 105, 30, 0.3);
+            border: 3px solid var(--white);
+        }
+
+        .dish-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--gray);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .dish-image:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 30px rgba(210, 105, 30, 0.3);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(210, 105, 30, 0.15);
+            border: 1px solid rgba(210, 105, 30, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--clay), var(--cyan));
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(210, 105, 30, 0.25);
+        }
+
+        .menu-item h3 {
+            color: var(--clay-dark);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .menu-item p {
+            color: var(--black);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .price {
+            color: var(--clay);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(210, 105, 30, 0.1);
+            border: 1px solid rgba(210, 105, 30, 0.05);
+        }
+
+        .stat-number {
+            color: var(--clay);
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+            }
+
+            .nav-menu a {
+                padding: 0.6rem 1.2rem;
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .restaurant-image {
+                height: 300px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-section h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+    <!-- Добавляем иконки для WhatsApp -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="{% url 'index' %}" class="logo">Bueno<span>Restaurant</span></a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'index' %}">Главная</a></li>
+                    <li><a href="{% url 'menu' %}">Меню</a></li>
+                    <li><a href="{% url 'about' %}">О нас</a></li>
+                    <li>
+                        <a href="https://wa.me/996555060398?text=Здравствуйте!%20Хочу%20забронировать%20столик%20в%20ресторане%20Bueno."
+                           target="_blank" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Забронировать
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📞 +996 555 060 398</p>
+                    <p>📧 info@bueno.kg</p>
+                    <p>📍 Бишкек, ул. Абдрахманова, 15</p>
+                </div>
+                <div class="footer-section">
+                    <h3>График работы</h3>
+                    <p>Понедельник-Четверг: 12:00 - 23:00</p>
+                    <p>Пятница-Суббота: 12:00 - 00:00</p>
+                    <p>Воскресенье: 12:00 - 22:00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Бронирование</h3>
+                    <p>Забронируйте столик через WhatsApp</p>
+                    <a href="https://wa.me/996555060398?text=Здравствуйте!%20Хочу%20забронировать%20столик%20в%20ресторане%20Bueno."
+                       target="_blank" class="whatsapp-btn" style="margin-top: 1rem;">
+                        <i class="fab fa-whatsapp"></i> Написать в WhatsApp
+                    </a>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 3rem; color: var(--cyan-light);">&copy; 2025 Bueno Restaurant. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная - Bueno Restaurant{% endblock %}
+
+{% block content %}
+<section style="background: url('/static/images/restaurant-interior.jpg') center/cover; color: white; text-align: center; padding: 10rem 0; margin-bottom: 4rem; position: relative;">
+
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.3);"></div>
+
+    <div class="container" style="position: relative; z-index: 2;">
+        <h1 style="font-size: 4rem; margin-bottom: 2rem; text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7); color: var(--white);">Добро пожаловать в Bueno</h1>
+        <p style="font-size: 1.5rem; max-width: 800px; margin: 0 auto 3rem; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7); line-height: 1.8;">Изысканная кухня, уютная атмосфера и незабываемые впечатления ждут вас в нашем ресторане</p>
+        <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'menu' %}" class="btn btn-cyan">Меню</a>
+            <a href="https://wa.me/996555060398?text=Здравствуйте!%20Хочу%20забронировать%20столик%20в%20ресторане%20Bueno."
+               target="_blank" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Забронировать столик
+            </a>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+    <h2 class="section-title">Наш ресторан</h2>
+
+    <img src="/static/images/restaurant-main.jpg" alt="Элегантный интерьер ресторана Bueno" class="restaurant-image">
+
+    <div class="card">
+        <h2>Bueno Restaurant - Искусство вкуса</h2>
+        <p>С 2010 года мы создаем уникальные гастрономические впечатления для наших гостей. Наш ресторан сочетает в себе лучшие традиции европейской кухни с современными кулинарными тенденциями.</p>
+
+        <h3 style="color: var(--clay); margin: 1.5rem 0 1rem;">Почему выбирают нас?</h3>
+        <p>• Шеф-повара с международным опытом<br>
+           • Сезонные продукты от локальных фермеров<br>
+           • Уникальная винная карта<br>
+           • Индивидуальный подход к каждому гостю</p>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="https://wa.me/996555060398?text=Здравствуйте!%20У%20меня%20есть%20вопрос%20о%20ресторане%20Bueno."
+               target="_blank" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Задать вопрос в WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Популярные блюда из админки -->
+    {% if popular_items %}
+    <h2 class="section-title">Популярные блюда</h2>
+
+    <div class="menu-grid">
+        {% for item in popular_items %}
+        <div class="menu-item">
+            {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.name }}" class="dish-image">
+            {% else %}
+            <img src="/static/images/default-dish.jpg" alt="{{ item.name }}" class="dish-image">
+            {% endif %}
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description|truncatewords:20 }}</p>
+            <p class="price">{{ item.price }} ₽</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Категории из админки (без фото) -->
+    {% if categories %}
+    <h2 class="section-title">Категории меню</h2>
+
+    <div class="categories-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin: 3rem 0;">
+        {% for category in categories %}
+        <div class="category-card" onclick="location.href='{% url 'category_detail' category.id %}';"
+             style="background: var(--white); border-radius: 15px; padding: 2.5rem; text-align: center; cursor: pointer; box-shadow: 0 8px 25px rgba(210, 105, 30, 0.1); border: 2px solid var(--cyan-light); transition: all 0.3s ease; position: relative; overflow: hidden;">
+
+            <!-- Декоративный элемент вместо фото -->
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--clay), var(--cyan)); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center;">
+                <span style="color: white; font-size: 2rem; font-weight: bold;">{{ forloop.counter }}</span>
+            </div>
+
+            <h3 style="color: var(--clay-dark); margin-bottom: 1rem; font-size: 1.4rem;">{{ category.name }}</h3>
+            <p style="color: var(--black); margin-bottom: 1.5rem; line-height: 1.6;">{{ category.description|truncatewords:15 }}</p>
+            <div style="background: var(--cyan-light); color: var(--cyan-dark); padding: 0.5rem 1rem; border-radius: 20px; display: inline-block; font-weight: bold;">
+                {{ category.menu_items.count }} блюд
+            </div>
+
+            <!-- Декоративная линия внизу -->
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--clay), var(--cyan));"></div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number">{{ popular_items.count }}+</div>
+            <p>Популярных блюд</p>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">{{ categories.count }}+</div>
+            <p>Категорий меню</p>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">15+</div>
+            <p>Профессиональных поваров</p>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">10+</div>
+            <p>Лет опыта</p>
+        </div>
+    </div>
+
+    <!-- Блок бронирования -->
+    <div class="card" style="text-align: center; background: linear-gradient(135deg, var(--cyan-light), var(--white));">
+        <h2 style="color: var(--clay-dark);">Забронируйте столик онлайн</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem;">Нажмите кнопку ниже, чтобы забронировать столик через WhatsApp</p>
+        <a href="https://wa.me/996555060398?text=Здравствуйте!%20Хочу%20забронировать%20столик%20в%20ресторане%20Bueno%20на%20[укажите%20дату%20и%20время]%20для%20[укажите%20количество%20гостей]%20человек."
+           target="_blank" class="btn btn-whatsapp" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+            <i class="fab fa-whatsapp"></i> Забронировать через WhatsApp
+        </a>
+        <p style="margin-top: 1rem; color: var(--clay); font-size: 0.9rem;">Мы ответим в течение 5 минут</p>
+    </div>
+</main>
+
+<!-- Добавим стили для анимации категорий -->
+<style>
+    .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(210, 105, 30, 0.2);
+        border-color: var(--cyan);
+    }
+
+    .category-card:hover h3 {
+        color: var(--cyan-dark);
+    }
+</style>
+{% endblock %}

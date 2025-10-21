@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Меню - Bueno Restaurant{% endblock %}
+
+{% block content %}
+<main class="container">
+    <h1 class="section-title">Наше Меню</h1>
+
+    <div class="card">
+        <h2>Кулинарное искусство</h2>
+        <p>Наше меню - это симфония вкусов, созданная лучшими шеф-поварами. Мы используем только свежие сезонные продукты и ингредиенты высочайшего качества.</p>
+    </div>
+
+    <!-- Навигация по категориям -->
+    {% if categories %}
+    <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin: 3rem 0;">
+        <a href="{% url 'menu' %}" class="btn" style="padding: 0.8rem 1.5rem;">Все блюда</a>
+        {% for category in categories %}
+        <a href="{% url 'category_detail' category.id %}" class="btn" style="padding: 0.8rem 1.5rem;">
+            {{ category.name }}
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Все блюда с пагинацией -->
+    <div class="menu-grid">
+        {% for item in page_obj %}
+        <div class="menu-item" onclick="location.href='{% url 'menu_item_detail' item.id %}';" style="cursor: pointer;">
+            {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.name }}" class="dish-image">
+            {% else %}
+            <img src="/static/images/default-dish.jpg" alt="{{ item.name }}" class="dish-image">
+            {% endif %}
+            <h3>{{ item.name }}</h3>
+            <p class="category-badge" style="background: var(--myrtle-light); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; display: inline-block; margin-bottom: 0.5rem;">
+                {{ item.category.name }}
+            </p>
+            <p>{{ item.description|truncatewords:25 }}</p>
+            <p class="price">{{ item.price }} ₽</p>
+            {% if item.is_popular %}
+            <span style="color: var(--accent); font-weight: bold;">★ Популярное</span>
+            {% endif %}
+        </div>
+        {% empty %}
+        <div class="card" style="text-align: center; grid-column: 1 / -1;">
+            <h3>Меню временно недоступно</h3>
+            <p>Пожалуйста, зайдите позже или свяжитесь с нами для уточнения информации.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Пагинация -->
+    {% if page_obj.has_other_pages %}
+    <div style="display: flex; justify-content: center; margin: 3rem 0; gap: 0.5rem;">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="btn" style="padding: 0.8rem 1.5rem;">← Назад</a>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+            <span class="btn" style="background: var(--myrtle); padding: 0.8rem 1.5rem;">{{ num }}</span>
+            {% else %}
+            <a href="?page={{ num }}" class="btn" style="padding: 0.8rem 1.5rem;">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="btn" style="padding: 0.8rem 1.5rem;">Вперед →</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</main>
+{% endblock %}

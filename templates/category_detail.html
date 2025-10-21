@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.name }} - Bueno Restaurant{% endblock %}
+
+{% block content %}
+<main class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <a href="{% url 'menu' %}" class="btn" style="padding: 0.8rem 1.5rem;">← Назад к меню</a>
+        <h1 class="section-title" style="margin: 0;">{{ category.name }}</h1>
+        <div></div> <!-- Для выравнивания -->
+    </div>
+
+    {% if category.image %}
+    <img src="{{ category.image.url }}" alt="{{ category.name }}" class="restaurant-image">
+    {% endif %}
+
+    {% if category.description %}
+    <div class="card">
+        <p>{{ category.description }}</p>
+    </div>
+    {% endif %}
+
+    <div class="menu-grid">
+        {% for item in items %}
+        <div class="menu-item" onclick="location.href='{% url 'menu_item_detail' item.id %}';" style="cursor: pointer;">
+            {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.name }}" class="dish-image">
+            {% else %}
+            <img src="/static/images/default-dish.jpg" alt="{{ item.name }}" class="dish-image">
+            {% endif %}
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description|truncatewords:25 }}</p>
+            <p class="price">{{ item.price }} ₽</p>
+            {% if item.is_popular %}
+            <span style="color: var(--accent); font-weight: bold;">★ Популярное</span>
+            {% endif %}
+        </div>
+        {% empty %}
+        <div class="card" style="text-align: center; grid-column: 1 / -1;">
+            <h3>В этой категории пока нет блюд</h3>
+            <p>Пожалуйста, выберите другую категорию или зайдите позже.</p>
+            <a href="{% url 'menu' %}" class="btn btn-gold" style="margin-top: 1rem;">Вернуться к меню</a>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

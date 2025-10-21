@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}О нас - Bueno Restaurant{% endblock %}
+
+{% block content %}
+<main class="container">
+    <h1 class="section-title">О нас</h1>
+
+    <img src="/static/images/restaurant-about.jpg" alt="Команда ресторана Bueno" class="restaurant-image">
+
+    <div class="card">
+        <h2>Наша история</h2>
+        <p>Bueno Restaurant открыл свои двери в 2010 году с целью создания места, где кулинария становится искусством, а каждый прием пищи - особенным событием.</p>
+
+        <h3 style="color: var(--clay); margin: 1.5rem 0 1rem;">Наша философия</h3>
+        <p>Мы верим, что еда - это не просто утоление голода, а способ выражения любви и заботы. Наша философия строится на трех принципах:</p>
+        <p>• <strong>Качество</strong> - используем только лучшие ингредиенты от проверенных поставщиков<br>
+           • <strong>Традиции</strong> - уважаем классические рецепты, дополняя их современными техниками<br>
+           • <strong>Инновации</strong> - постоянно развиваемся и экспериментируем с новыми вкусами</p>
+
+        <h3 style="color: var(--clay); margin: 1.5rem 0 1rem;">Наша команда</h3>
+        <p>Во главе нашей кухни стоит шеф-повар Антонио Риччи, чей 15-летний опыт включает работу в мишленовских ресторанах Италии и Франции.</p>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="{% url 'menu' %}" class="btn btn-cyan">Исследовать меню</a>
+            <a href="https://wa.me/996555060398?text=Здравствуйте!%20Хочу%20забронировать%20столик%20в%20ресторане%20Bueno."
+               target="_blank" class="btn btn-whatsapp" style="margin-left: 1.5rem;">
+                <i class="fab fa-whatsapp"></i> Забронировать столик
+            </a>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number">2010</div>
+            <p>Год основания</p>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">15</div>
+            <p>Наград и премий</p>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">120+</div>
+            <p>Сортов вина в карте</p>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <p>Довольных гостей</p>
+        </div>
+    </div>
+
+    <!-- Блок контактов с WhatsApp -->
+    <div class="card" style="text-align: center; background: linear-gradient(135deg, var(--clay-light), var(--white));">
+        <h2 style="color: var(--clay-dark);">Свяжитесь с нами</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem;">Есть вопросы или хотите забронировать столик? Мы всегда на связи!</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 2rem 0;">
+            <div style="text-align: center;">
+                <h4 style="color: var(--cyan-dark); margin-bottom: 1rem;">📞 По телефону</h4>
+                <p style="font-size: 1.3rem; font-weight: bold;">+996 555 060 398</p>
+            </div>
+            <div style="text-align: center;">
+                <h4 style="color: var(--cyan-dark); margin-bottom: 1rem;">💬 В WhatsApp</h4>
+                <a href="https://wa.me/996555060398?text=Здравствуйте!%20У%20меня%20есть%20вопрос%20о%20ресторане%20Bueno."
+                   target="_blank" class="btn btn-whatsapp" style="padding: 0.8rem 1.5rem;">
+                    <i class="fab fa-whatsapp"></i> Написать в WhatsApp
+                </a>
+            </div>
+            <div style="text-align: center;">
+                <h4 style="color: var(--cyan-dark); margin-bottom: 1rem;">📧 По email</h4>
+                <p style="font-size: 1.1rem;">info@bueno.kg</p>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
